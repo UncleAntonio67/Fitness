@@ -1,0 +1,23 @@
+<view class="screen login" style="{{themeVars}}">
+  <view class="login-inner">
+    <view class="logo">
+      <view class="logo-box">🏋️</view>
+      <view class="logo-text">
+        <text class="brand">MyGym</text>
+        <text class="tag">Your Recovery Hub</text>
+      </view>
+    </view>
+
+    <view class="form">
+      <input class="inp" placeholder="手机号" type="number" maxlength="20" value="{{mobile}}" bindinput="onMobile" />
+      <input class="inp" placeholder="验证码 / 密码" password maxlength="32" value="{{passcode}}" bindinput="onPasscode" />
+      <button class="btn" bindtap="onLogin">进入</button>
+    </view>
+  </view>
+
+  <view class="bio">
+    <text class="bio-ic">⟡</text>
+    <text class="bio-txt">BioAuth Enabled</text>
+  </view>
+</view>
+

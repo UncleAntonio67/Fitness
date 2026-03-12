@@ -1,0 +1,111 @@
+page {
+  background: #FBFDFF;
+  color: #0F172A;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
+    "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif;
+  --radius-3xl: 112rpx; /* ~56px */
+  --radius-2xl: 96rpx;
+  --radius-xl: 72rpx;
+  --shadow-soft: 0 20rpx 80rpx rgba(15, 23, 42, 0.12);
+  --border-soft: rgba(226, 232, 240, 0.9);
+  --text-muted: rgba(100, 116, 139, 0.85);
+  --bg-soft: rgba(241, 245, 249, 0.75);
+  --primary: #059669;
+  --primary-2: #10B981;
+  --accent: #EA580C;
+  --ocean: #2563EB;
+}
+
+.safe {
+  /* Leave space for custom tab bar + device safe area. */
+  padding-bottom: calc(260rpx + env(safe-area-inset-bottom));
+}
+
+.screen {
+  min-height: 100vh;
+}
+
+.title-xl {
+  font-size: 72rpx;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.title-lg {
+  font-size: 60rpx;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+}
+
+.kicker {
+  font-size: 20rpx;
+  font-weight: 900;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(100, 116, 139, 0.65);
+}
+
+.card {
+  background: #fff;
+  border: 1rpx solid var(--border-soft);
+  border-radius: var(--radius-3xl);
+  box-shadow: 0 10rpx 50rpx rgba(15, 23, 42, 0.06);
+}
+
+.pill {
+  border-radius: 999rpx;
+  padding: 8rpx 18rpx;
+  font-size: 20rpx;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  font-weight: 900;
+}
+
+.btn-dark {
+  background: #0F172A;
+  color: #fff;
+  border-radius: var(--radius-xl);
+  font-weight: 900;
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1rpx solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  border-radius: 999rpx;
+}
+
+.fade-in {
+  animation: fadeIn 240ms ease both;
+}
+
+.slide-up {
+  animation: slideUp 320ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(48rpx);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

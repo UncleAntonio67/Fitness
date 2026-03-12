@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "饮食",
+  "usingComponents": {
+    "v-sheet": "../../components/sheet/index"
+  }
+}
+

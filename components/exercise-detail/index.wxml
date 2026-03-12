@@ -1,0 +1,35 @@
+<view wx:if="{{exercise}}" class="wrap">
+  <view class="meta">
+    <view class="badge">Exercise Guide</view>
+    <text class="name">{{exercise.name}}</text>
+    <view wx:if="{{exercise.requirement}}" class="req">
+      <text class="req-k">打卡要求</text>
+      <text class="req-v">{{exercise.requirement}}</text>
+    </view>
+    <view class="chips">
+      <view wx:for="{{exercise.muscles}}" wx:key="*this" class="chip">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">动作步骤</text>
+    <view class="steps">
+      <view wx:for="{{exercise.steps}}" wx:key="index" class="step">
+        <text class="idx">{{index + 1}}.</text>
+        <text class="txt">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="tips">
+    <text class="tips-title">注意事项</text>
+    <view class="tips-list">
+      <view wx:for="{{exercise.tips}}" wx:key="index" class="tip">
+        <view class="dot"></view>
+        <text class="tip-txt">{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <button wx:if="{{showAdd}}" class="add-btn" bindtap="onAdd">{{addLabel}}</button>
+</view>

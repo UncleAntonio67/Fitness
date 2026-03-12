@@ -1,0 +1,23 @@
+<view class="screen">
+  <view wx:if="{{mode==='web'}}" class="web">
+    <web-view src="{{src}}"></web-view>
+  </view>
+
+  <view wx:elif="{{mode==='video'}}" class="video-wrap">
+    <video
+      id="player"
+      class="video"
+      src="{{src}}"
+      controls
+      autoplay
+      show-mute-btn
+      enable-play-gesture
+      object-fit="contain"
+    ></video>
+  </view>
+
+  <view wx:else class="empty">
+    <text class="empty-t">无可播放地址</text>
+    <text class="empty-s">请返回课程列表选择其它课程</text>
+  </view>
+</view>

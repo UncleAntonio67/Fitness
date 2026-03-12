@@ -1,0 +1,65 @@
+<view class="screen safe" style="{{themeVars}}">
+  <view class="pad">
+    <view class="head">
+      <text class="title">康复课程库</text>
+      <text class="sub">Search by symptoms / body part</text>
+    </view>
+
+    <view class="mode">
+      <view class="seg">
+        <view class="seg-btn {{sourceMode==='local'?'on':''}}" data-mode="local" bindtap="setSourceMode">本地</view>
+        <view class="seg-btn {{sourceMode==='bili'?'on':''}}" data-mode="bili" bindtap="setSourceMode">B站Top100</view>
+      </view>
+      <view wx:if="{{sourceMode==='bili'}}" class="mode-right">
+        <text class="mode-k">关键词：{{remoteKeyword}}</text>
+        <view class="refresh" bindtap="openBiliSearchWeb">打开</view>
+      </view>
+    </view>
+
+    <view class="search">
+      <text class="s-ic">⌕</text>
+      <input class="s-inp" placeholder="输入症状或部位..." value="{{query}}" bindinput="onQuery" />
+    </view>
+
+    <scroll-view class="cats" scroll-x>
+      <view
+        wx:for="{{categories}}"
+        wx:key="*this"
+        class="cat {{selectedCategory===item ? 'on' : ''}}"
+        data-cat="{{item}}"
+        bindtap="setCat"
+      >
+        {{item}}
+      </view>
+    </scroll-view>
+
+    <view class="list">
+      <view wx:if="{{sourceMode==='bili'}}" class="err card">
+        <text class="err-t">B站Top100 已切换为网页模式</text>
+        <text class="err-s">由于小程序 request 合法域名限制，无法直接拉取 api.bilibili.com 列表。点击下方按钮在 B站搜索页按播放量排序浏览，并点视频直接播放。</text>
+        <view class="err-actions">
+          <view class="err-btn" bindtap="openBiliSearchWeb">打开B站Top100</view>
+          <view class="err-btn ghost" bindtap="switchToLocal">切回本地</view>
+        </view>
+      </view>
+
+      <view wx:for="{{filtered}}" wx:key="id" class="row card" data-id="{{item.id}}" bindtap="openCourse">
+        <view class="thumb">
+          <image wx:if="{{item.cover}}" class="cover" src="{{item.cover}}" mode="aspectFill"></image>
+          <text wx:else class="play">▶</text>
+        </view>
+        <view class="mid">
+          <view class="meta">
+            <text class="tag">{{item.category}}</text>
+            <text class="src">{{item.source}}</text>
+          </view>
+          <text class="name">{{item.title}}</text>
+          <text class="foot">{{item.duration}} · {{item.views}} · {{item.author}}</text>
+        </view>
+      </view>
+      <view wx:if="{{sourceMode==='local' && filtered.length===0}}" class="empty">
+        <text class="empty-t">没有匹配的课程</text>
+      </view>
+    </view>
+  </view>
+</view>

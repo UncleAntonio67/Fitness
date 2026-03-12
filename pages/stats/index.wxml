@@ -1,0 +1,148 @@
+<view class="screen safe" style="{{themeVars}}">
+  <view class="hero" style="{{heroStyle}}">
+    <view class="hero-bg">{{userProfile.avatar}}</view>
+    <view class="hero-top">
+      <view class="gear">⚙</view>
+    </view>
+    <view class="hero-main">
+      <view class="ava" bindtap="cycleAvatar">{{userProfile.avatar}}</view>
+      <view class="who">
+        <text class="name">{{userProfile.name}}</text>
+        <view class="lv">
+          <text class="cup">🏆</text>
+          <text class="lvl">Lv.12 Master Fitness</text>
+        </view>
+      </view>
+    </view>
+    <view class="hero-cards card">
+      <view class="hc">
+        <text class="hck">胜利</text>
+        <text class="hcv">15<text class="u">D</text></text>
+      </view>
+      <view class="hc">
+        <text class="hck">训练</text>
+        <text class="hcv">128<text class="u">T</text></text>
+      </view>
+      <view class="hc">
+        <text class="hck">热量</text>
+        <text class="hcv">32k<text class="u">K</text></text>
+      </view>
+    </view>
+  </view>
+
+  <view class="pad">
+    <view class="sec">
+      <view class="sec-head">
+        <text class="sec-k">训练轨迹</text>
+        <view class="seg">
+          <view class="seg-btn {{statsView==='year'?'on':''}}" data-v="year" bindtap="setView">年</view>
+          <view class="seg-btn {{statsView==='month'?'on':''}}" data-v="month" bindtap="setView">月</view>
+          <view class="seg-btn {{statsView==='week'?'on':''}}" data-v="week" bindtap="setView">周</view>
+        </view>
+      </view>
+
+      <view class="card chart">
+        <view class="chart-head">
+          <text class="chart-title">{{statsView==='year' ? '年度轨迹' : statsView==='month' ? '月度分布' : '周训练强度'}}</text>
+          <view class="dots">
+            <view wx:for="{{intensityColors}}" wx:key="*this" class="d {{item}}"></view>
+          </view>
+        </view>
+
+        <scroll-view wx:if="{{statsView==='year'}}" scroll-x class="year">
+          <view class="weeks">
+            <view wx:for="{{yearData}}" wx:key="index" class="week">
+              <view wx:for="{{item}}" wx:key="index" class="day {{intensityColors[item.intensity]}}"></view>
+            </view>
+          </view>
+        </scroll-view>
+
+        <view wx:elif="{{statsView==='month'}}" class="month">
+          <view wx:for="{{monthData}}" wx:key="index" class="mday">
+            <view class="mball {{intensityColors[item]}}"></view>
+            <text class="mnum">{{index + 1}}</text>
+          </view>
+        </view>
+
+        <view wx:else class="weekbars">
+          <view wx:for="{{weekHeights}}" wx:key="index" class="wb">
+            <view class="bar {{index===6 ? 'hi' : ''}}" style="height: {{item}}rpx"></view>
+            <text class="lbl">{{weekLabels[index]}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="sec">
+      <text class="sec-k2">系统设置</text>
+
+      <view class="set card">
+        <view class="set-row">
+          <view class="set-left">
+            <view class="set-ic amber">🎨</view>
+            <text class="set-t">主题</text>
+          </view>
+          <view class="themes">
+            <view class="th emerald {{userProfile.themeKey==='emerald'?'on':''}}" data-key="emerald" bindtap="setTheme"></view>
+            <view class="th ocean {{userProfile.themeKey==='ocean'?'on':''}}" data-key="ocean" bindtap="setTheme"></view>
+            <view class="th night {{userProfile.themeKey==='night'?'on':''}}" data-key="night" bindtap="setTheme"></view>
+          </view>
+        </view>
+
+        <view class="set-row">
+          <view class="set-left">
+            <view class="set-ic blue">⏰</view>
+            <text class="set-t">提醒时间</text>
+          </view>
+          <picker mode="time" value="{{settings.reminderTime}}" bindchange="onTimePick">
+            <view class="timebox">
+              <text class="time">{{settings.reminderTime}}</text>
+              <text class="method">{{settings.method}}</text>
+            </view>
+          </picker>
+        </view>
+
+        <view class="set-row" bindtap="openLlmSheet">
+          <view class="set-left">
+            <view class="set-ic green">🧠</view>
+            <text class="set-t">大模型</text>
+          </view>
+          <view class="llm-right">
+            <text class="llm-mini">{{llmCfg.baseUrl}}</text>
+            <text class="llm-mini">{{llmCfg.model}}</text>
+          </view>
+        </view>
+
+        <view class="set-row">
+          <view class="set-left">
+            <view class="set-ic green">👤</view>
+            <text class="set-t">昵称</text>
+          </view>
+          <input class="nameinp" cursor-spacing="80" value="{{draftName}}" bindinput="onDraftName" placeholder="输入昵称" />
+          <view class="mini" bindtap="saveName">保存</view>
+        </view>
+      </view>
+
+      <button class="logout" bindtap="logout">退出登录</button>
+    </view>
+  </view>
+</view>
+
+<v-sheet show="{{showLlm}}" title="大模型配置" subtitle="Public LLM Service" bind:close="closeLlmSheet">
+  <view class="field">
+    <text class="field-k">Base URL</text>
+    <input class="field-inp small" cursor-spacing="80" value="{{draftLlm.baseUrl}}" placeholder="https://api.openai.com/v1" bindinput="onLlmBase" />
+  </view>
+  <view class="field">
+    <text class="field-k">Model</text>
+    <input class="field-inp small" cursor-spacing="80" value="{{draftLlm.model}}" placeholder="gpt-4o-mini" bindinput="onLlmModel" />
+  </view>
+  <view class="field">
+    <text class="field-k">API Key</text>
+    <input class="field-inp small" cursor-spacing="80" password value="{{draftLlm.apiKey}}" placeholder="sk-..." bindinput="onLlmKey" />
+  </view>
+  <view class="hint">
+    <text class="hint-t">提示：小程序前端存 Key 仅用于原型验证，上线需走后端/云函数代理。</text>
+  </view>
+  <button class="btn-dark" bindtap="saveLlm">保存配置</button>
+</v-sheet>

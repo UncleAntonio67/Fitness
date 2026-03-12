@@ -1,0 +1,124 @@
+<view class="screen safe" style="{{themeVars}}">
+  <view class="top-glow"></view>
+  <view class="pad">
+    <view class="head">
+      <view>
+        <text class="title">饮食记录</text>
+        <text class="sub">Calorie & Macro Tracker</text>
+      </view>
+      <view class="scan-btn" bindtap="openDietScan">AI</view>
+    </view>
+
+    <view class="summary card">
+      <view class="sum-left">
+        <text class="sum-k">今日热量</text>
+        <view class="sum-v">
+          <text class="sum-n">{{totalCalories}}</text>
+          <text class="sum-u">kcal</text>
+        </view>
+        <text class="sum-tip">目标：{{targetCalories}} kcal</text>
+      </view>
+      <view class="sum-right">
+        <view class="macro">
+          <text class="m-k">蛋白</text>
+          <text class="m-v">{{macros.p}}g</text>
+        </view>
+        <view class="macro">
+          <text class="m-k">碳水</text>
+          <text class="m-v">{{macros.c}}g</text>
+        </view>
+        <view class="macro">
+          <text class="m-k">脂肪</text>
+          <text class="m-v">{{macros.f}}g</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-k">今日明细</text>
+        <text class="section-v">{{dietLogs.length}} 条</text>
+      </view>
+
+      <view class="list">
+        <view wx:for="{{dietLogs}}" wx:key="id" class="row card">
+          <view class="row-left">
+            <view class="ic">{{item.typeShort}}</view>
+            <view class="mid">
+              <text class="name">{{item.name}}</text>
+              <text class="meta">{{item.type}} · {{item.time}}</text>
+            </view>
+          </view>
+          <view class="cal">
+            <text class="cal-n">{{item.calories}}</text>
+            <text class="cal-u">kcal</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Diet Scan -->
+  <view wx:if="{{showDietScan}}" class="scan-wrap fade-in" style="{{themeVars}}">
+    <view class="scan-top">
+      <view class="scan-close btn-ghost" bindtap="closeDietScan">×</view>
+      <text class="scan-tag">AI Diet Vision</text>
+      <view class="scan-space"></view>
+    </view>
+
+    <view class="scan-mid">
+      <view class="scan-frame orange">
+        <view class="corner tl"></view>
+        <view class="corner tr"></view>
+        <view class="corner bl"></view>
+        <view class="corner br"></view>
+        <view class="scan-line orange"></view>
+        <camera wx:if="{{cameraOk}}" class="cam" device-position="back" flash="off" />
+        <view wx:else class="cam-fallback">Camera Unavailable</view>
+      </view>
+    </view>
+
+    <view class="scan-bottom">
+      <view class="scan-input">
+        <text class="scan-lbl">描述</text>
+        <input class="scan-inp" placeholder="例如：鸡胸肉南瓜沙拉" value="{{dietText}}" bindinput="onDietText" />
+      </view>
+      <button class="shutter" bindtap="captureDiet" disabled="{{isDietAnalyzing}}">
+        <view class="shutter-inner">
+          <view wx:if="{{isDietAnalyzing}}" class="spinner orange"></view>
+          <text wx:else class="cam-ic">🍽</text>
+        </view>
+      </button>
+      <text class="scan-status orange">{{isDietAnalyzing ? 'Analyzing Calories...' : 'Tap to analyze'}}</text>
+      <view class="scan-actions">
+        <button class="sim" bindtap="llmDiet" disabled="{{isDietAnalyzing}}">大模型识别</button>
+        <button class="sim" bindtap="simulateDiet" disabled="{{isDietAnalyzing}}">模拟识别</button>
+      </view>
+    </view>
+  </view>
+
+  <v-sheet show="{{showDietResult}}" title="{{dietScanResult.name}}" subtitle="Calorie Assessment" bind:close="closeDietResult">
+    <view class="result">
+      <view class="result-big">
+        <text class="rb-k">热量估算</text>
+        <text class="rb-v">{{dietScanResult.calories}}<text class="rb-u"> kcal</text></text>
+      </view>
+      <view class="result-grid">
+        <view class="g">
+          <text class="g-k">蛋白</text>
+          <text class="g-v">{{dietScanResult.nutrients.p}}g</text>
+        </view>
+        <view class="g">
+          <text class="g-k">碳水</text>
+          <text class="g-v">{{dietScanResult.nutrients.c}}g</text>
+        </view>
+        <view class="g">
+          <text class="g-k">脂肪</text>
+          <text class="g-v">{{dietScanResult.nutrients.f}}g</text>
+        </view>
+      </view>
+      <view class="quote">“{{dietScanResult.description}}”</view>
+      <button class="btn-dark" bindtap="addDietFromScan">记录这一餐</button>
+    </view>
+  </v-sheet>
+</view>

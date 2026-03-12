@@ -1,0 +1,188 @@
+<view class="screen safe" style="{{themeVars}}">
+  <view class="top-glow"></view>
+
+  <view class="pad">
+    <view class="head">
+      <view class="head-left">
+        <view class="hello">
+          <text class="spark">✦</text>
+          <text class="hello-txt">嗨，{{userProfile.name}}</text>
+        </view>
+        <text class="title">每 日 打 卡</text>
+      </view>
+      <view class="head-actions">
+        <view class="ic-btn light" bindtap="openMetrics">⚖</view>
+        <view class="ic-btn dark" bindtap="openScan">◎</view>
+      </view>
+    </view>
+
+    <view class="duo card">
+      <view class="duo-item soft" bindtap="openTrendsMetrics">
+        <view class="duo-row">
+          <view>
+            <text class="duo-k">体重</text>
+            <view class="duo-v">
+              <text class="duo-n">{{bodyMetrics.weight}}</text>
+              <text class="duo-u">kg</text>
+            </view>
+          </view>
+          <view class="delta green">▼ 0.4</view>
+        </view>
+        <view class="mini-bar green"></view>
+      </view>
+      <view class="duo-item white" bindtap="openTrendsCalories">
+        <view class="duo-row">
+          <view>
+            <text class="duo-k">热量</text>
+            <view class="duo-v">
+              <text class="duo-n">{{totalCalories}}</text>
+              <text class="duo-u">kcal</text>
+            </view>
+          </view>
+          <view class="delta orange">▲ 120</view>
+        </view>
+        <view class="mini-bar orange"></view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-head">
+        <text class="section-k">Workout List / 训练清单</text>
+        <view class="count">{{doneCount}} / {{plans.length}}</view>
+      </view>
+
+      <view class="list">
+        <view wx:for="{{plans}}" wx:key="id" class="item card {{item.completed ? 'done' : ''}}">
+          <view class="item-row">
+            <view class="item-main" data-id="{{item.id}}" bindtap="openExerciseByPlan">
+              <view class="pill-ic {{item.type}}">{{item.typeLabel}}</view>
+              <view class="item-text">
+                <text class="item-title">{{item.title}}</text>
+                <text class="item-sub">{{item.detail}}</text>
+              </view>
+            </view>
+            <view class="check {{item.completed ? 'checked' : ''}}" data-id="{{item.id}}" bindtap="toggleDone">
+              <text wx:if="{{item.completed}}" class="check-ic">✓</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="add" bindtap="openPlanSheet">
+          <view class="add-ic">+</view>
+          <text class="add-txt">Quick Add Task</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Metrics -->
+  <v-sheet show="{{showMetrics}}" title="身体指标" subtitle="Weight & Body Fat" bind:close="closeMetrics">
+    <view class="field">
+      <text class="field-k">体重 (kg)</text>
+      <input class="field-inp" type="digit" cursor-spacing="80" value="{{draftMetrics.weight}}" bindinput="onDraftWeight" />
+    </view>
+    <view class="field">
+      <text class="field-k">体脂 (%)</text>
+      <input class="field-inp" type="digit" cursor-spacing="80" value="{{draftMetrics.fat}}" bindinput="onDraftFat" />
+    </view>
+    <button class="save btn-primary" bindtap="saveMetrics">更新</button>
+  </v-sheet>
+
+  <!-- Plan Add -->
+  <v-sheet show="{{showPlan}}" title="添加计划" subtitle="Smart Planning" bind:close="closePlanSheet">
+    <view class="type-row">
+      <view class="type-btn {{newPlanType==='strength'?'on':''}}" data-type="strength" bindtap="setPlanType">力量</view>
+      <view class="type-btn {{newPlanType==='swim'?'on':''}}" data-type="swim" bindtap="setPlanType">游泳</view>
+      <view class="type-btn {{newPlanType==='rehab'?'on':''}}" data-type="rehab" bindtap="setPlanType">康复</view>
+    </view>
+
+    <view class="presets">
+      <text class="field-k">预设推荐</text>
+      <view class="chips">
+        <view
+          wx:for="{{presets}}"
+          wx:key="name"
+          class="chip"
+          data-name="{{item.name}}"
+          data-detail="{{item.detail}}"
+          bindtap="pickPreset"
+        >
+          {{item.name}}
+        </view>
+      </view>
+    </view>
+
+    <view class="presets">
+      <text class="field-k">动作库</text>
+      <view class="ex-search">
+        <text class="ex-ic">⌕</text>
+        <input class="ex-inp" cursor-spacing="80" placeholder="搜索动作（例如：深蹲）" value="{{exerciseQuery}}" bindinput="onExerciseQuery" />
+      </view>
+      <view class="chips">
+        <view
+          wx:for="{{exerciseOptions}}"
+          wx:key="*this"
+          class="chip"
+          data-name="{{item}}"
+          bindtap="pickExercise"
+        >
+          {{item}}
+        </view>
+      </view>
+    </view>
+
+    <view class="field">
+      <text class="field-k">计划名称</text>
+      <input class="field-inp" cursor-spacing="80" value="{{newPlanName}}" placeholder="例如：杠铃深蹲" bindinput="onPlanName" />
+    </view>
+    <view class="field">
+      <text class="field-k">训练目标</text>
+      <input class="field-inp" cursor-spacing="80" value="{{newPlanDetail}}" placeholder="例如：3组x12次" bindinput="onPlanDetail" />
+    </view>
+    <button class="save btn-primary" bindtap="savePlan">确认添加</button>
+  </v-sheet>
+
+  <!-- Exercise Detail -->
+  <v-sheet show="{{showExercise}}" title="动作指南" subtitle="{{selectedExercise ? selectedExercise.typeLabel : ''}}" bind:close="closeExercise">
+    <v-exercise-detail exercise="{{selectedExercise}}" showAdd="{{canAddSelected}}" bind:add="addSelectedToPlan" />
+  </v-sheet>
+
+  <!-- Scan -->
+  <view wx:if="{{showScan}}" class="scan-wrap fade-in">
+    <view class="scan-top">
+      <view class="scan-close btn-ghost" bindtap="closeScan">×</view>
+      <text class="scan-tag">AI Vision Pro</text>
+      <view class="scan-space"></view>
+    </view>
+
+    <view class="scan-mid">
+      <view class="scan-frame">
+        <view class="corner tl"></view>
+        <view class="corner tr"></view>
+        <view class="corner bl"></view>
+        <view class="corner br"></view>
+        <view class="scan-line"></view>
+        <camera wx:if="{{cameraOk}}" class="cam" device-position="back" flash="off" />
+        <view wx:else class="cam-fallback">Camera Unavailable</view>
+      </view>
+    </view>
+
+    <view class="scan-bottom">
+      <view class="scan-input">
+        <text class="scan-lbl">描述</text>
+        <input class="scan-inp" placeholder="例如：背部器械划船，收肩" value="{{scanText}}" bindinput="onScanText" />
+      </view>
+      <button class="shutter" bindtap="captureExercise" disabled="{{isAnalyzing}}">
+        <view class="shutter-inner">
+          <view wx:if="{{isAnalyzing}}" class="spinner"></view>
+          <text wx:else class="cam-ic">📷</text>
+        </view>
+      </button>
+      <text class="scan-status">{{isAnalyzing ? 'Scanning Profile...' : 'Tap to scan'}}</text>
+      <view class="scan-actions">
+        <button class="sim" bindtap="llmExercise" disabled="{{isAnalyzing}}">大模型识别</button>
+        <button class="sim" bindtap="simulateExercise" disabled="{{isAnalyzing}}">模拟识别</button>
+      </view>
+    </view>
+  </view>
+</view>

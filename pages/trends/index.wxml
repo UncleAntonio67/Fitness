@@ -1,0 +1,61 @@
+<view class="screen safe" style="{{themeVars}}">
+  <view class="pad">
+    <view class="head">
+      <text class="title">变化趋势</text>
+      <text class="sub">Track your progress</text>
+    </view>
+
+    <view class="seg">
+      <view class="seg-btn {{tab==='metrics'?'on':''}}" data-tab="metrics" bindtap="setTab">体重体脂</view>
+      <view class="seg-btn {{tab==='calories'?'on':''}}" data-tab="calories" bindtap="setTab">热量</view>
+    </view>
+
+    <view wx:if="{{tab==='metrics'}}" class="card box">
+      <view class="box-head">
+        <text class="box-title">最近记录</text>
+        <text class="box-mini">{{metrics.length}} 条</text>
+      </view>
+      <view wx:if="{{metrics.length===0}}" class="empty">
+        <text class="empty-t">暂无记录</text>
+        <text class="empty-s">在首页更新身体指标后会自动记录</text>
+      </view>
+      <scroll-view wx:else scroll-y class="list">
+        <view wx:for="{{metricsView}}" wx:key="at" class="row">
+          <view class="row-left">
+            <text class="d">{{item.date}}</text>
+            <text class="t">{{item.time}}</text>
+          </view>
+          <view class="row-mid">
+            <text class="v">{{item.weight}} kg</text>
+            <text class="m">体脂 {{item.fat}}%</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:elif="{{tab==='calories'}}" class="card box">
+      <view class="box-head">
+        <text class="box-title">每日热量</text>
+        <text class="box-mini">{{calories.length}} 天</text>
+      </view>
+      <view wx:if="{{calories.length===0}}" class="empty">
+        <text class="empty-t">暂无记录</text>
+        <text class="empty-s">在饮食页记录后会生成每日热量汇总</text>
+      </view>
+      <scroll-view wx:else scroll-y class="list">
+        <view wx:for="{{caloriesView}}" wx:key="date" class="row">
+          <view class="row-left">
+            <text class="d">{{item.date}}</text>
+          </view>
+          <view class="row-mid">
+            <text class="v">{{item.calories}} kcal</text>
+          </view>
+          <view class="barwrap">
+            <view class="bar" style="width: {{item.barW}}%"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </view>
+</view>
+
