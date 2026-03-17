@@ -5,14 +5,14 @@
     <view class="head">
       <view class="head-left">
         <view class="hello">
-          <text class="spark">✦</text>
-          <text class="hello-txt">嗨，{{userProfile.name}}</text>
+          <text class="spark">Hi</text>
+          <text class="hello-txt">，{{userProfile.name}}</text>
         </view>
-        <text class="title">每 日 打 卡</text>
+        <text class="title">今日打卡</text>
       </view>
       <view class="head-actions">
-        <view class="ic-btn light" bindtap="openMetrics">⚖</view>
-        <view class="ic-btn dark" bindtap="openScan">◎</view>
+        <view class="ic-btn light" bindtap="openMetrics">BMI</view>
+        <view class="ic-btn dark" bindtap="openScan">AI</view>
       </view>
     </view>
 
@@ -26,20 +26,20 @@
               <text class="duo-u">kg</text>
             </view>
           </view>
-          <view class="delta green">▼ 0.4</view>
+          <view class="delta green">Trend</view>
         </view>
         <view class="mini-bar green"></view>
       </view>
       <view class="duo-item white" bindtap="openTrendsCalories">
         <view class="duo-row">
           <view>
-            <text class="duo-k">热量</text>
+            <text class="duo-k">今日热量</text>
             <view class="duo-v">
               <text class="duo-n">{{totalCalories}}</text>
               <text class="duo-u">kcal</text>
             </view>
           </view>
-          <view class="delta orange">▲ 120</view>
+          <view class="delta orange">Today</view>
         </view>
         <view class="mini-bar orange"></view>
       </view>
@@ -47,8 +47,13 @@
 
     <view class="section">
       <view class="section-head">
-        <text class="section-k">Workout List / 训练清单</text>
-        <view class="count">{{doneCount}} / {{plans.length}}</view>
+        <text class="section-k">训练清单</text>
+        <view class="head-right">
+          <view wx:if="{{streakDays>0}}" class="streak">连 {{streakDays}} 天</view>
+          <view class="streak">近7天 {{weeklyWorkoutDays}}/{{weeklyGoalDays}}</view>
+          <view class="count">{{doneCount}} / {{plans.length}}</view>
+          <view class="mini-btn" bindtap="markAllToday">{{markAllLabel}}</view>
+        </view>
       </view>
 
       <view class="list">
@@ -62,14 +67,14 @@
               </view>
             </view>
             <view class="check {{item.completed ? 'checked' : ''}}" data-id="{{item.id}}" bindtap="toggleDone">
-              <text wx:if="{{item.completed}}" class="check-ic">✓</text>
+              <text wx:if="{{item.completed}}" class="check-ic">OK</text>
             </view>
           </view>
         </view>
 
         <view class="add" bindtap="openPlanSheet">
           <view class="add-ic">+</view>
-          <text class="add-txt">Quick Add Task</text>
+          <text class="add-txt">快速添加计划</text>
         </view>
       </view>
     </view>
@@ -97,16 +102,9 @@
     </view>
 
     <view class="presets">
-      <text class="field-k">预设推荐</text>
+      <text class="field-k">推荐</text>
       <view class="chips">
-        <view
-          wx:for="{{presets}}"
-          wx:key="name"
-          class="chip"
-          data-name="{{item.name}}"
-          data-detail="{{item.detail}}"
-          bindtap="pickPreset"
-        >
+        <view wx:for="{{presets}}" wx:key="name" class="chip" data-name="{{item.name}}" data-detail="{{item.detail}}" bindtap="pickPreset">
           {{item.name}}
         </view>
       </view>
@@ -115,17 +113,11 @@
     <view class="presets">
       <text class="field-k">动作库</text>
       <view class="ex-search">
-        <text class="ex-ic">⌕</text>
-        <input class="ex-inp" cursor-spacing="80" placeholder="搜索动作（例如：深蹲）" value="{{exerciseQuery}}" bindinput="onExerciseQuery" />
+        <text class="ex-ic">Search</text>
+        <input class="ex-inp" cursor-spacing="80" placeholder="搜索动作，例如：深蹲" value="{{exerciseQuery}}" bindinput="onExerciseQuery" />
       </view>
       <view class="chips">
-        <view
-          wx:for="{{exerciseOptions}}"
-          wx:key="*this"
-          class="chip"
-          data-name="{{item}}"
-          bindtap="pickExercise"
-        >
+        <view wx:for="{{exerciseOptions}}" wx:key="*this" class="chip" data-name="{{item}}" bindtap="pickExercise">
           {{item}}
         </view>
       </view>
@@ -148,10 +140,10 @@
   </v-sheet>
 
   <!-- Scan -->
-  <view wx:if="{{showScan}}" class="scan-wrap fade-in">
+  <view wx:if="{{showScan}}" class="scan-wrap fade-in" catchtouchmove="preventTouchMove">
     <view class="scan-top">
-      <view class="scan-close btn-ghost" bindtap="closeScan">×</view>
-      <text class="scan-tag">AI Vision Pro</text>
+      <view class="scan-close btn-ghost" bindtap="closeScan">Close</view>
+      <text class="scan-tag">AI Vision</text>
       <view class="scan-space"></view>
     </view>
 
@@ -175,14 +167,16 @@
       <button class="shutter" bindtap="captureExercise" disabled="{{isAnalyzing}}">
         <view class="shutter-inner">
           <view wx:if="{{isAnalyzing}}" class="spinner"></view>
-          <text wx:else class="cam-ic">📷</text>
+          <text wx:else class="cam-ic">Snap</text>
         </view>
       </button>
-      <text class="scan-status">{{isAnalyzing ? 'Scanning Profile...' : 'Tap to scan'}}</text>
+      <text class="scan-status">{{isAnalyzing ? 'Analyzing...' : 'Tap to scan'}}</text>
       <view class="scan-actions">
-        <button class="sim" bindtap="llmExercise" disabled="{{isAnalyzing}}">大模型识别</button>
-        <button class="sim" bindtap="simulateExercise" disabled="{{isAnalyzing}}">模拟识别</button>
+        <button class="sim" bindtap="visionExerciseFromAlbum" disabled="{{isAnalyzing}}">相册</button>
+        <button class="sim" bindtap="llmExercise" disabled="{{isAnalyzing}}">仅文本</button>
+        <button class="sim" bindtap="simulateExercise" disabled="{{isAnalyzing}}">模拟</button>
       </view>
     </view>
   </view>
 </view>
+

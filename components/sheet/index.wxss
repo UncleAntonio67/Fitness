@@ -12,10 +12,10 @@
 .sheet {
   width: 100%;
   background: #fff;
-  /* Keep consistent with 56px-ish large radius, and reduce corner clipping risk */
-  border-top-left-radius: 112rpx;
-  border-top-right-radius: 112rpx;
-  padding: 54rpx 34rpx 0;
+  /* Keep-like: smaller radius and cleaner chrome */
+  border-top-left-radius: var(--radius-3xl);
+  border-top-right-radius: var(--radius-3xl);
+  padding: 32rpx 24rpx 0;
   max-height: 86vh;
   overflow: hidden;
   box-shadow: 0 50rpx 180rpx rgba(0, 0, 0, 0.35);
@@ -28,6 +28,8 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 20rpx;
+  padding-bottom: 18rpx;
+  border-bottom: 1rpx solid rgba(226, 232, 240, 0.9);
 }
 
 .head-left {
@@ -37,7 +39,7 @@
 }
 
 .head-title {
-  font-size: 44rpx;
+  font-size: 40rpx;
   font-weight: 900;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -48,31 +50,31 @@
   font-size: 20rpx;
   font-weight: 900;
   color: rgba(100, 116, 139, 0.7);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   line-height: 1.2;
 }
 
 .head-close {
-  width: 72rpx;
-  height: 72rpx;
-  border-radius: 999rpx;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: var(--radius-xl);
   background: rgba(241, 245, 249, 0.9);
   border: 1rpx solid rgba(226, 232, 240, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 44rpx;
+  font-size: 34rpx;
   color: rgba(148, 163, 184, 1);
   line-height: 1;
 }
 
 .body {
-  padding: 26rpx 0 42rpx;
+  /* Add horizontal gutter so content doesn't feel too close to large rounded corners. */
+  padding: 22rpx 22rpx 34rpx;
   flex: 1;
   min-height: 0;
 }
 
 .safe-bottom {
-  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(120rpx + env(safe-area-inset-bottom));
 }

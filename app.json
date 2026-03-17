@@ -5,6 +5,7 @@
     "pages/plan/index",
     "pages/diet/index",
     "pages/rehab/index",
+    "pages/course/index",
     "pages/stats/index",
     "pages/player/index",
     "pages/trends/index"
@@ -23,26 +24,11 @@
     "backgroundColor": "#FFFFFF",
     "borderStyle": "white",
     "list": [
-      {
-        "pagePath": "pages/home/index",
-        "text": "日"
-      },
-      {
-        "pagePath": "pages/plan/index",
-        "text": "计划"
-      },
-      {
-        "pagePath": "pages/diet/index",
-        "text": "饮食"
-      },
-      {
-        "pagePath": "pages/rehab/index",
-        "text": "课程"
-      },
-      {
-        "pagePath": "pages/stats/index",
-        "text": "我的"
-      }
+      { "pagePath": "pages/home/index", "text": "首页" },
+      { "pagePath": "pages/plan/index", "text": "计划" },
+      { "pagePath": "pages/diet/index", "text": "饮食" },
+      { "pagePath": "pages/rehab/index", "text": "课程" },
+      { "pagePath": "pages/stats/index", "text": "我的" }
     ]
   },
   "style": "v2",

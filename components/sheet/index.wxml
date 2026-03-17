@@ -1,14 +1,15 @@
 <view wx:if="{{show}}" class="mask fade-in" bindtap="onMaskTap">
-  <view class="sheet slide-up" bindtap="stop">
+  <view class="sheet slide-up" catchtap="stop">
     <view class="head">
       <view class="head-left">
         <text class="head-title">{{title}}</text>
         <text wx:if="{{subtitle}}" class="head-sub">{{subtitle}}</text>
       </view>
-      <view wx:if="{{showClose}}" class="head-close" bindtap="onClose">×</view>
+      <view wx:if="{{showClose}}" class="head-close" bindtap="onClose">X</view>
     </view>
-    <scroll-view scroll-y class="body {{safeBottom ? 'safe-bottom' : ''}}">
+    <scroll-view scroll-y catchtap="stop" class="body {{safeBottom ? 'safe-bottom' : ''}}">
       <slot />
     </scroll-view>
   </view>
 </view>
+

@@ -8,6 +8,7 @@
     <view class="seg">
       <view class="seg-btn {{tab==='metrics'?'on':''}}" data-tab="metrics" bindtap="setTab">体重体脂</view>
       <view class="seg-btn {{tab==='calories'?'on':''}}" data-tab="calories" bindtap="setTab">热量</view>
+      <view class="seg-btn {{tab==='workouts'?'on':''}}" data-tab="workouts" bindtap="setTab">打卡</view>
     </view>
 
     <view wx:if="{{tab==='metrics'}}" class="card box">
@@ -49,6 +50,31 @@
           </view>
           <view class="row-mid">
             <text class="v">{{item.calories}} kcal</text>
+          </view>
+          <view class="barwrap">
+            <view class="bar" style="width: {{item.barW}}%"></view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:elif="{{tab==='workouts'}}" class="card box">
+      <view class="box-head">
+        <text class="box-title">每日打卡</text>
+        <text class="box-mini">连 {{workoutStreakDays}} 天</text>
+      </view>
+      <view wx:if="{{workouts.length===0}}" class="empty">
+        <text class="empty-t">暂无记录</text>
+        <text class="empty-s">在首页完成训练打卡后会自动生成</text>
+      </view>
+      <scroll-view wx:else scroll-y class="list">
+        <view wx:for="{{workoutsView}}" wx:key="date" class="row">
+          <view class="row-left">
+            <text class="d">{{item.date}}</text>
+          </view>
+          <view class="row-mid">
+            <text class="v">{{item.doneCount}} 项</text>
+            <text class="m">WORKOUT CHECKIN</text>
           </view>
           <view class="barwrap">
             <view class="bar" style="width: {{item.barW}}%"></view>

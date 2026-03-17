@@ -1,7 +1,7 @@
 const THEMES = {
   emerald: {
     key: "emerald",
-    name: "绿宝石",
+    name: "翡翠绿",
     primary: "#059669",
     primary2: "#10B981",
     gradientFrom: "#D1FAE5",

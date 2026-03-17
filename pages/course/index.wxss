@@ -1,0 +1,255 @@
+.pad {
+  padding: 28rpx 28rpx 0;
+}
+
+.head {
+  margin-top: 10rpx;
+}
+
+.title {
+  font-size: 56rpx;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.meta {
+  margin-top: 16rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+}
+
+.tag {
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--primary);
+  border-radius: var(--radius-2xl);
+  padding: 10rpx 14rpx;
+  font-size: 22rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.mini {
+  background: rgba(241, 245, 249, 0.95);
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  color: rgba(71, 85, 105, 0.9);
+  border-radius: var(--radius-2xl);
+  padding: 10rpx 14rpx;
+  font-size: 22rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.panel {
+  margin-top: 18rpx;
+  padding: 22rpx 20rpx;
+  border-radius: var(--radius-3xl);
+}
+
+.panel-title {
+  display: block;
+  font-size: 22rpx;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.88);
+  letter-spacing: 0.04em;
+  margin-bottom: 16rpx;
+}
+
+.timer {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.timer-k {
+  font-size: 22rpx;
+  font-weight: 900;
+  color: rgba(100, 116, 139, 0.8);
+  letter-spacing: 0.04em;
+}
+
+.timer-v {
+  font-size: 72rpx;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+.timer-actions {
+  display: flex;
+  gap: 12rpx;
+}
+
+.btn {
+  flex: 1;
+  height: 84rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  border-radius: var(--radius-2xl);
+  font-size: 28rpx;
+}
+
+.btn-ghost2 {
+  background: rgba(241, 245, 249, 0.95);
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  color: rgba(15, 23, 42, 0.88);
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 14rpx;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14rpx;
+  padding: 18rpx 16rpx;
+  border-radius: var(--radius-2xl);
+  background: rgba(241, 245, 249, 0.7);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+}
+
+.idx {
+  width: 44rpx;
+  height: 44rpx;
+  border-radius: var(--radius-xl);
+  background: #fff;
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  color: rgba(15, 23, 42, 0.82);
+  font-size: 22rpx;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.step-mid {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.step-t {
+  font-size: 28rpx;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+  letter-spacing: 0.02em;
+}
+
+.step-d {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: rgba(71, 85, 105, 0.9);
+  line-height: 1.45;
+}
+
+.tips {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.tip {
+  display: flex;
+  gap: 12rpx;
+  align-items: flex-start;
+}
+
+.dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 999rpx;
+  background: rgba(234, 88, 12, 0.7);
+  margin-top: 12rpx;
+}
+
+.tip-t {
+  font-size: 24rpx;
+  font-weight: 700;
+  color: rgba(71, 85, 105, 0.92);
+  line-height: 1.5;
+}
+
+.empty {
+  padding: 90rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.empty-t {
+  font-size: 24rpx;
+  font-weight: 900;
+  color: rgba(148, 163, 184, 0.95);
+  letter-spacing: 0.04em;
+}
+
+.empty-s {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: rgba(100, 116, 139, 0.78);
+}
+
+
+.video-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12rpx;
+}
+
+.btn-mini {
+  height: 64rpx;
+  padding: 0 18rpx;
+  border-radius: var(--radius-2xl);
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.video-wrap {
+  margin-top: 12rpx;
+  border-radius: var(--radius-3xl);
+  overflow: hidden;
+  background: #0B1220;
+}
+
+.video {
+  width: 100%;
+  height: 360rpx;
+}
+
+.video-empty {
+  margin-top: 12rpx;
+  padding: 18rpx 16rpx;
+  border-radius: var(--radius-2xl);
+  background: rgba(241, 245, 249, 0.7);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+}
+
+.video-empty-t {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.9);
+}
+
+.video-empty-s {
+  display: block;
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: rgba(100, 116, 139, 0.85);
+  line-height: 1.45;
+}

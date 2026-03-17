@@ -20,6 +20,7 @@
     "ignore": [],
     "include": []
   },
+  "cloudfunctionRoot": "cloudfunctions/",
   "appid": "wx3b036fde186b4ce3",
   "editorSetting": {}
 }

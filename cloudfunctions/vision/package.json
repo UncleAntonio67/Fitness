@@ -1,0 +1,10 @@
+{
+  "name": "vision",
+  "version": "1.0.0",
+  "description": "MyGym vision proxy (image -> LLM JSON)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^2.6.1"
+  }
+}
+

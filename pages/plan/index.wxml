@@ -1,11 +1,14 @@
-<view class="screen safe" style="{{themeVars}}">
+﻿<view class="screen safe" style="{{themeVars}}">
   <view class="pad">
     <view class="head">
       <view>
         <text class="title">计划管理</text>
-        <text class="sub">Manage your training assets</text>
+        <text class="sub">训练清单与动作库</text>
       </view>
-      <view class="add-btn" bindtap="openPlanSheet">+</view>
+      <view class="head-actions">
+        <view class="ai-btn" bindtap="openAiAdd">AI</view>
+        <view class="add-btn" bindtap="openPlanSheet">+</view>
+      </view>
     </view>
 
     <view class="list">
@@ -15,10 +18,19 @@
           <text class="row-title">{{item.title}}</text>
           <text class="row-sub">{{item.detail}}</text>
         </view>
-        <view class="trash" data-id="{{item.id}}" catchtap="removePlan">🗑</view>
+        <view class="trash" data-id="{{item.id}}" catchtap="removePlan">DEL</view>
       </view>
     </view>
   </view>
+
+  <v-sheet show="{{showAiAdd}}" title="AI 添加计划" subtitle="识别动作并加入清单" bind:close="closeAiAdd">
+    <view class="field">
+      <text class="field-k">描述</text>
+      <input class="field-inp" cursor-spacing="80" value="{{aiText}}" placeholder="例如：做背部划船、腿部深蹲" bindinput="onAiText" />
+    </view>
+    <button class="save btn-primary" bindtap="runAiAdd" loading="{{aiBusy}}" disabled="{{aiBusy}}">识别并添加</button>
+    <text class="hint">提示：默认走云函数（云端可配置 Ollama，无需前端 Key）。</text>
+  </v-sheet>
 
   <v-sheet show="{{showPlan}}" title="添加计划" subtitle="Smart Planning" bind:close="closePlanSheet">
     <view class="type-row">
@@ -28,16 +40,9 @@
     </view>
 
     <view class="presets">
-      <text class="field-k">预设推荐</text>
+      <text class="field-k">推荐</text>
       <view class="chips">
-        <view
-          wx:for="{{presets}}"
-          wx:key="name"
-          class="chip"
-          data-name="{{item.name}}"
-          data-detail="{{item.detail}}"
-          bindtap="pickPreset"
-        >
+        <view wx:for="{{presets}}" wx:key="name" class="chip" data-name="{{item.name}}" data-detail="{{item.detail}}" bindtap="pickPreset">
           {{item.name}}
         </view>
       </view>
@@ -46,17 +51,11 @@
     <view class="presets">
       <text class="field-k">动作库</text>
       <view class="ex-search">
-        <text class="ex-ic">⌕</text>
-        <input class="ex-inp" cursor-spacing="80" placeholder="搜索动作（例如：深蹲）" value="{{exerciseQuery}}" bindinput="onExerciseQuery" />
+        <text class="ex-ic">Search</text>
+        <input class="ex-inp" cursor-spacing="80" placeholder="搜索动作，例如：深蹲" value="{{exerciseQuery}}" bindinput="onExerciseQuery" />
       </view>
       <view class="chips">
-        <view
-          wx:for="{{exerciseOptions}}"
-          wx:key="*this"
-          class="chip"
-          data-name="{{item}}"
-          bindtap="pickExercise"
-        >
+        <view wx:for="{{exerciseOptions}}" wx:key="*this" class="chip" data-name="{{item}}" bindtap="pickExercise">
           {{item}}
         </view>
       </view>

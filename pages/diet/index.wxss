@@ -3,24 +3,50 @@
   left: 0;
   right: 0;
   top: 0;
-  height: 520rpx;
-  background: linear-gradient(180deg, rgba(234, 88, 12, 0.12), rgba(251, 253, 255, 0));
+  height: 180rpx;
+  background: linear-gradient(180deg, rgba(234, 88, 12, 0.05), rgba(251, 253, 255, 0));
   z-index: -1;
 }
 
 .pad {
-  padding: 44rpx 34rpx 0;
+  padding: 34rpx 28rpx 0;
 }
 
 .head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 16rpx;
+  margin-top: 12rpx;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tgt-btn {
+  height: 80rpx;
+  padding: 0 22rpx;
+  border-radius: var(--radius-2xl);
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20rpx;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+}
+
+.tgt-btn:active {
+  transform: scale(0.98);
 }
 
 .title {
-  font-size: 68rpx;
+  font-size: 56rpx;
   font-weight: 900;
   letter-spacing: -0.04em;
   display: block;
@@ -35,9 +61,9 @@
 }
 
 .scan-btn {
-  width: 104rpx;
-  height: 104rpx;
-  border-radius: 68rpx;
+  width: 92rpx;
+  height: 92rpx;
+  border-radius: var(--radius-2xl);
   background: rgba(234, 88, 12, 0.92);
   color: #fff;
   display: flex;
@@ -49,10 +75,10 @@
 }
 
 .summary {
-  margin-top: 28rpx;
-  padding: 28rpx 28rpx;
+  margin-top: 18rpx;
+  padding: 22rpx 20rpx;
   display: flex;
-  gap: 18rpx;
+  gap: 14rpx;
 }
 
 .sum-left {
@@ -65,8 +91,7 @@
 .sum-k {
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: rgba(100, 116, 139, 0.7);
 }
 
@@ -77,7 +102,7 @@
 }
 
 .sum-n {
-  font-size: 62rpx;
+  font-size: 48rpx;
   font-weight: 900;
   color: rgba(234, 88, 12, 0.95);
   letter-spacing: -0.04em;
@@ -87,8 +112,7 @@
   font-size: 20rpx;
   font-weight: 900;
   opacity: 0.35;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.08em;
 }
 
 .sum-tip {
@@ -98,14 +122,14 @@
 }
 
 .sum-right {
-  width: 230rpx;
+  width: 210rpx;
   display: flex;
   flex-direction: column;
-  gap: 14rpx;
+  gap: 12rpx;
   background: rgba(241, 245, 249, 0.6);
   border: 1rpx solid rgba(226, 232, 240, 0.8);
-  border-radius: 72rpx;
-  padding: 22rpx 18rpx;
+  border-radius: var(--radius-2xl);
+  padding: 16rpx 14rpx;
 }
 
 .macro {
@@ -118,8 +142,7 @@
   font-size: 18rpx;
   font-weight: 900;
   color: rgba(100, 116, 139, 0.7);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .m-v {
@@ -144,36 +167,36 @@
 .section-v {
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  
   color: rgba(100, 116, 139, 0.7);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 18rpx;
+  gap: 14rpx;
 }
 
 .row {
-  padding: 26rpx 26rpx;
+  padding: 22rpx 20rpx;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18rpx;
+  gap: 14rpx;
 }
 
 .row-left {
   display: flex;
   align-items: center;
-  gap: 18rpx;
+  gap: 14rpx;
   flex: 1;
 }
 
 .ic {
-  width: 84rpx;
-  height: 84rpx;
-  border-radius: 46rpx;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: var(--radius-2xl);
   background: rgba(234, 88, 12, 0.12);
   border: 1rpx solid rgba(234, 88, 12, 0.18);
   display: flex;
@@ -200,8 +223,8 @@
   font-size: 18rpx;
   font-weight: 900;
   color: rgba(100, 116, 139, 0.7);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  
 }
 
 .cal {
@@ -220,8 +243,8 @@
   font-size: 18rpx;
   font-weight: 900;
   opacity: 0.35;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  
 }
 
 /* Scan overlay (diet) - reuse patterns from Home */
@@ -231,7 +254,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 900;
+  z-index: 9999;
   background: #000;
   display: flex;
   flex-direction: column;
@@ -247,7 +270,7 @@
 
 .scan-close {
   width: 88rpx;
-  height: 88rpx;
+  height: 80rpx;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -257,8 +280,7 @@
 .scan-tag {
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   opacity: 0.6;
 }
 
@@ -278,7 +300,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   border: 2rpx solid rgba(255, 255, 255, 0.18);
-  border-radius: 120rpx;
+  border-radius: var(--radius-3xl);
   position: relative;
   overflow: hidden;
   box-shadow: 0 40rpx 160rpx rgba(0, 0, 0, 0.45);
@@ -297,8 +319,7 @@
   justify-content: center;
   color: rgba(226, 232, 240, 0.55);
   font-size: 22rpx;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   font-weight: 900;
   background: rgba(234, 88, 12, 0.05);
 }
@@ -378,7 +399,7 @@
 }
 
 .scan-bottom {
-  padding: 38rpx 40rpx 90rpx;
+  padding: 38rpx 40rpx calc(90rpx + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.9));
   display: flex;
   flex-direction: column;
@@ -393,16 +414,15 @@
   gap: 16rpx;
   background: rgba(255, 255, 255, 0.08);
   border: 1rpx solid rgba(255, 255, 255, 0.18);
-  border-radius: 56rpx;
-  padding: 0 18rpx;
+  border-radius: var(--radius-2xl);
+  padding: 0 24rpx;
   height: 90rpx;
 }
 
 .scan-lbl {
   font-size: 18rpx;
   font-weight: 900;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: rgba(226, 232, 240, 0.72);
 }
 
@@ -466,8 +486,7 @@
 .scan-status {
   font-size: 18rpx;
   font-weight: 900;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
 }
 
 .scan-status.orange {
@@ -477,13 +496,13 @@
 .sim {
   height: 72rpx;
   padding: 0 24rpx;
-  border-radius: 999rpx;
+  border-radius: var(--radius-2xl);
   background: rgba(255, 255, 255, 0.12);
   border: 1rpx solid rgba(255, 255, 255, 0.22);
   color: rgba(226, 232, 240, 0.92);
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.04em;
 }
 
 .result {
@@ -495,7 +514,7 @@
 .result-big {
   background: rgba(234, 88, 12, 0.06);
   border: 1rpx solid rgba(234, 88, 12, 0.18);
-  border-radius: 96rpx;
+  border-radius: var(--radius-3xl);
   padding: 34rpx 30rpx;
   text-align: center;
 }
@@ -504,8 +523,7 @@
   display: block;
   font-size: 18rpx;
   font-weight: 900;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: rgba(234, 88, 12, 0.85);
 }
 
@@ -522,8 +540,7 @@
   font-size: 28rpx;
   opacity: 0.6;
   font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .result-grid {
@@ -533,10 +550,10 @@
 
 .g {
   flex: 1;
-  border-radius: 72rpx;
-  background: rgba(241, 245, 249, 0.85);
+  border-radius: var(--radius-2xl);
+  background: #fff;
   border: 1rpx solid rgba(226, 232, 240, 0.95);
-  padding: 22rpx 18rpx;
+  padding: 16rpx 14rpx;
   text-align: center;
 }
 
@@ -544,8 +561,7 @@
   display: block;
   font-size: 18rpx;
   font-weight: 900;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: rgba(100, 116, 139, 0.7);
 }
 
@@ -557,10 +573,24 @@
   color: rgba(15, 23, 42, 0.9);
 }
 
+.g-inp {
+  margin-top: 12rpx;
+  height: 72rpx;
+  box-sizing: border-box;
+  padding: 0 18rpx;
+  border-radius: var(--radius-xl);
+  background: rgba(241, 245, 249, 0.92);
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  font-size: 30rpx;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.92);
+  text-align: center;
+}
+
 .quote {
-  background: rgba(241, 245, 249, 0.72);
-  border: 1rpx solid rgba(226, 232, 240, 0.78);
-  border-radius: 72rpx;
+  background: rgba(241, 245, 249, 0.7);
+  border: 1rpx solid rgba(226, 232, 240, 0.9);
+  border-radius: var(--radius-2xl);
   padding: 24rpx 22rpx;
   font-size: 26rpx;
   font-weight: 700;
@@ -570,10 +600,68 @@
 
 .btn-dark {
   height: 108rpx;
-  border-radius: 72rpx;
+  border-radius: var(--radius-2xl);
   background: #0F172A;
   color: #fff;
   font-size: 34rpx;
   font-weight: 900;
   letter-spacing: 0.08em;
 }
+
+/* Simple form styling (used in Target sheet) */
+.field {
+  margin-top: 22rpx;
+}
+
+.field-k {
+  display: block;
+  font-size: 18rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: rgba(100, 116, 139, 0.7);
+  margin: 0 0 12rpx 10rpx;
+}
+
+.field-inp {
+  height: 96rpx;
+  box-sizing: border-box;
+  border-radius: var(--radius-2xl);
+  padding: 0 32rpx;
+  background: rgba(241, 245, 249, 0.9);
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  font-size: 34rpx;
+  font-weight: 900;
+  color: rgba(15, 23, 42, 0.92);
+}
+
+/* Reusable segment buttons (used in manual meal editor). */
+.type-row {
+  margin-top: 18rpx;
+  display: flex;
+  background: rgba(241, 245, 249, 0.95);
+  border: 1rpx solid rgba(226, 232, 240, 0.95);
+  border-radius: var(--radius-2xl);
+  padding: 6rpx;
+  gap: 6rpx;
+}
+
+.type-btn {
+  flex: 1;
+  height: 72rpx;
+  border-radius: var(--radius-xl);
+  background: transparent;
+  color: rgba(100, 116, 139, 0.85);
+  font-size: 20rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.type-btn.on {
+  background: #fff;
+  color: rgba(15, 23, 42, 0.92);
+  box-shadow: 0 10rpx 30rpx rgba(15, 23, 42, 0.08);
+}
+

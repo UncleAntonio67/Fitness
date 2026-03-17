@@ -1,20 +1,22 @@
-const storage = require("../../utils/storage");
+﻿const storage = require("../../utils/storage");
 const theme = require("../../utils/theme");
 const data = require("../../utils/data");
+const cloudSync = require("../../utils/cloudSync");
+const cloudVision = require("../../utils/cloudVision");
 
 function normalizePlans(plans) {
   if (!Array.isArray(plans) || plans.length === 0) {
     return [
-      { id: 1, title: "腰椎稳定训练", type: "rehab", detail: "10分钟", completed: true },
-      { id: 2, title: "自由泳训练", type: "swim", detail: "500米", completed: false }
+      { id: 1, title: "平板支撑", type: "rehab", detail: "3组x45秒" },
+      { id: 2, title: "杠铃深蹲", type: "strength", detail: "3组x12次" }
     ];
   }
   return plans.map((p) => ({
-    id: p.id || Date.now() + Math.random(),
-    title: p.title || "未命名计划",
-    type: p.type || "strength",
-    detail: p.detail || "",
-    completed: !!p.completed
+    id: p && p.id ? p.id : Date.now() + Math.random(),
+    title: (p && p.title) || "未命名计划",
+    type: (p && p.type) || "strength",
+    detail: (p && p.detail) || "",
+    completed: false
   }));
 }
 
@@ -53,7 +55,11 @@ Page({
     exerciseOptions: [],
 
     showExercise: false,
-    selectedExercise: null
+    selectedExercise: null,
+
+    showAiAdd: false,
+    aiText: "",
+    aiBusy: false
   },
 
   onShow() {
@@ -67,8 +73,19 @@ Page({
       return;
     }
 
-    const plans = normalizePlans(storage.safeGet("mygym_plans_v1"));
-    this.setData({ plans });
+    if (!this._didPullThisShow) {
+      this._didPullThisShow = true;
+      cloudSync
+        .pullAll()
+        .then((r) => {
+          if (r && r.ok && r.applied && r.applied.plans) {
+            this.refresh();
+          }
+        })
+        .catch(() => null);
+    }
+
+    this.refresh();
 
     const tab = this.getTabBar && this.getTabBar();
     if (tab) {
@@ -77,17 +94,30 @@ Page({
     }
   },
 
+  onHide() {
+    this._didPullThisShow = false;
+  },
+
+  refresh() {
+    const plans = normalizePlans(storage.safeGet("mygym_plans_v1")).map((p) => ({
+      ...p,
+      typeLabel: typeLabel(p.type)
+    }));
+    this.setData({ plans });
+  },
+
   persistPlans(plans) {
     storage.safeSet(
       "mygym_plans_v1",
-      plans.map((p) => ({
+      (plans || []).map((p) => ({
         id: p.id,
         title: p.title,
         type: p.type,
         detail: p.detail,
-        completed: !!p.completed
+        completed: false
       }))
     );
+    cloudSync.pushPlans(storage.safeGet("mygym_plans_v1"));
   },
 
   openPlanSheet() {
@@ -150,6 +180,7 @@ Page({
       newPlanDetail: this.data.newPlanDetail || defaultRequirementFor(nextType)
     });
   },
+
   savePlan() {
     const name = (this.data.newPlanName || "").trim();
     const detail = (this.data.newPlanDetail || "").trim();
@@ -161,15 +192,17 @@ Page({
       wx.showToast({ title: "请从动作库选择动作", icon: "none" });
       return;
     }
+
+    const exType = (data.EXERCISE_LIBRARY[name] && data.EXERCISE_LIBRARY[name].type) || this.data.newPlanType;
     const next = [
       ...this.data.plans,
       {
         id: Date.now(),
         title: name,
-        type: data.EXERCISE_LIBRARY[name].type || this.data.newPlanType,
-        detail: detail || defaultRequirementFor(this.data.newPlanType),
+        type: exType,
+        detail: detail || defaultRequirementFor(exType),
         completed: false,
-        typeLabel: typeLabel(this.data.newPlanType)
+        typeLabel: typeLabel(exType)
       }
     ];
     this.setData({ plans: next, showPlan: false });
@@ -177,12 +210,19 @@ Page({
   },
 
   removePlan(e) {
-    // Prevent parent tap from opening detail.
-    if (e && e.stopPropagation) e.stopPropagation();
     const id = Number(e.currentTarget.dataset.id);
-    const next = this.data.plans.filter((p) => p.id !== id);
-    this.setData({ plans: next });
-    this.persistPlans(next);
+    wx.showModal({
+      title: "删除这个计划？",
+      content: "删除后不会影响历史打卡。",
+      confirmText: "删除",
+      confirmColor: "#DC2626",
+      success: (res) => {
+        if (!res || !res.confirm) return;
+        const next = this.data.plans.filter((p) => Number(p.id) !== id);
+        this.setData({ plans: next });
+        this.persistPlans(next);
+      }
+    });
   },
 
   openExerciseByPlan(e) {
@@ -193,18 +233,7 @@ Page({
     const requirement = p.detail;
     const detail = data.EXERCISE_LIBRARY[name];
     if (!detail) {
-      this.setData({
-        selectedExercise: {
-          name,
-          requirement,
-          muscles: [],
-          steps: ["暂无动作库信息，请在添加计划时从动作库选择对应动作"],
-          tips: ["建议：优先使用预设/动作库，避免计划与动作库脱节"],
-          type: p.type || "strength",
-          typeLabel: typeLabel(p.type)
-        },
-        showExercise: true
-      });
+      wx.showToast({ title: "该动作不在动作库中", icon: "none" });
       return;
     }
     this.setData({
@@ -212,7 +241,67 @@ Page({
       showExercise: true
     });
   },
+  openAiAdd() {
+    this.setData({ showAiAdd: true, aiText: "", aiBusy: false });
+  },
+  closeAiAdd() {
+    this.setData({ showAiAdd: false, aiBusy: false });
+  },
+  onAiText(e) {
+    this.setData({ aiText: e.detail.value });
+  },
+  async runAiAdd() {
+    if (this.data.aiBusy) return;
+    const text = String(this.data.aiText || "").trim();
+    if (!text) {
+      wx.showToast({ title: "请输入描述", icon: "none" });
+      return;
+    }
+
+    this.setData({ aiBusy: true });
+    try {
+      const names = Object.keys(data.EXERCISE_LIBRARY);
+      const picked = await cloudVision.recognizeExerciseFromText({
+        hintText: text,
+        exerciseNames: names
+      });
+
+      if (!picked || picked === "NONE" || !data.EXERCISE_LIBRARY[picked]) {
+        wx.showToast({ title: "未识别到匹配动作", icon: "none" });
+        return;
+      }
+
+      const exType = (data.EXERCISE_LIBRARY[picked] && data.EXERCISE_LIBRARY[picked].type) || "strength";
+      const next = [
+        ...this.data.plans,
+        {
+          id: Date.now(),
+          title: picked,
+          type: exType,
+          detail: defaultRequirementFor(exType),
+          completed: false,
+          typeLabel: typeLabel(exType)
+        }
+      ];
+      this.setData({ plans: next, showAiAdd: false });
+      this.persistPlans(next);
+      wx.showToast({ title: "已添加", icon: "success" });
+    } catch (e) {
+      const code = (e && e.code) || "";
+      const msg = (e && e.message) || "";
+      console.error("ai add plan failed", e);
+      wx.showModal({
+        title: "AI 识别失败",
+        content: `${code || "ERROR"}：${String(msg || "未知错误").slice(0, 400)}`,
+        showCancel: false
+      });
+    } finally {
+      this.setData({ aiBusy: false });
+    }
+  },
   closeExercise() {
     this.setData({ showExercise: false, selectedExercise: null });
   }
 });
+
+

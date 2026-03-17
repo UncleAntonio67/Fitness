@@ -2,6 +2,7 @@ const storage = require("../../utils/storage");
 const theme = require("../../utils/theme");
 const data = require("../../utils/data");
 const llm = require("../../utils/llm");
+const cloudSync = require("../../utils/cloudSync");
 
 function makeMonthData() {
   const arr = [];
@@ -13,9 +14,14 @@ Page({
   data: {
     themeVars: "",
     heroStyle: "",
-    userProfile: { name: "Anton", avatar: "🤖", themeKey: "emerald" },
+
+    userProfile: { name: "Anton", avatar: "A", themeKey: "emerald" },
     settings: { reminderTime: "20:00", method: "通知+震动" },
     draftName: "",
+
+    draftTargetCalories: "",
+    draftWeeklyWorkouts: "",
+
     llmCfg: { baseUrl: "", model: "", apiKey: "" },
     showLlm: false,
     draftLlm: { baseUrl: "", model: "", apiKey: "" },
@@ -36,15 +42,48 @@ Page({
       return;
     }
 
-    const profile = app.globalData.userProfile;
-    const key = (profile && profile.themeKey) || "emerald";
+    if (!this._didPullThisShow) {
+      this._didPullThisShow = true;
+      cloudSync
+        .pullAll()
+        .then((r) => {
+          if (r && r.ok && r.applied && r.applied.state) {
+            this.renderFromGlobal();
+          }
+        })
+        .catch(() => null);
+    }
+
+    this.renderFromGlobal();
+
+    const tab = this.getTabBar && this.getTabBar();
+    if (tab) {
+      tab.setData({ selected: 4 });
+      const key = (app.globalData.userProfile && app.globalData.userProfile.themeKey) || "emerald";
+      if (typeof tab.syncTheme === "function") tab.syncTheme(key);
+    }
+  },
+
+  onHide() {
+    this._didPullThisShow = false;
+  },
+
+  renderFromGlobal() {
+    const app = getApp();
+    const profile = app.globalData.userProfile || {};
+    const key = profile.themeKey || "emerald";
     const t = theme.getTheme(key);
     const cfg = llm.getConfig();
 
+    const targetCalories = String(((app.globalData.nutritionTargets || {}).calories) || 1800);
+    const weeklyWorkouts = String(((app.globalData.fitnessGoals || {}).weeklyWorkouts) || 4);
+
     this.setData({
       userProfile: profile,
-      settings: app.globalData.settings,
+      settings: app.globalData.settings || this.data.settings,
       draftName: profile.name || "",
+      draftTargetCalories: targetCalories,
+      draftWeeklyWorkouts: weeklyWorkouts,
       llmCfg: { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey ? "******" : "" },
       draftLlm: { baseUrl: cfg.baseUrl, model: cfg.model, apiKey: cfg.apiKey },
       themeVars: theme.themeVarsInline(key),
@@ -53,12 +92,6 @@ Page({
 
     if (!this.data.yearData || this.data.yearData.length === 0) {
       this.setData({ yearData: data.makeFakeYearData(), monthData: makeMonthData() });
-    }
-
-    const tab = this.getTabBar && this.getTabBar();
-    if (tab) {
-      tab.setData({ selected: 4 });
-      if (typeof tab.syncTheme === "function") tab.syncTheme(key);
     }
   },
 
@@ -95,7 +128,6 @@ Page({
   onDraftName(e) {
     this.setData({ draftName: e.detail.value });
   },
-
   saveName() {
     const name = (this.data.draftName || "").trim();
     if (!name) {
@@ -108,9 +140,31 @@ Page({
     this.setData({ userProfile: app.globalData.userProfile });
   },
 
+  onDraftTargetCalories(e) {
+    this.setData({ draftTargetCalories: e.detail.value });
+  },
+  saveTargetCalories() {
+    const calories = Math.max(0, Math.round(Number(this.data.draftTargetCalories) || 0)) || 1800;
+    const app = getApp();
+    app.globalData.nutritionTargets = { ...(app.globalData.nutritionTargets || {}), calories };
+    app.persistCoreState();
+    wx.showToast({ title: "已保存", icon: "success" });
+  },
+
+  onDraftWeeklyWorkouts(e) {
+    this.setData({ draftWeeklyWorkouts: e.detail.value });
+  },
+  saveWeeklyWorkouts() {
+    const n = Math.max(1, Math.min(7, Math.round(Number(this.data.draftWeeklyWorkouts) || 0))) || 4;
+    const app = getApp();
+    app.globalData.fitnessGoals = { ...(app.globalData.fitnessGoals || {}), weeklyWorkouts: n };
+    app.persistCoreState();
+    wx.showToast({ title: "已保存", icon: "success" });
+  },
+
   cycleAvatar() {
-    const pool = ["🤖", "🏃", "🦾", "🧘", "🐬", "🧠"];
-    const cur = this.data.userProfile.avatar || "🤖";
+    const pool = ["A", "B", "C", "D", "E", "F"];
+    const cur = this.data.userProfile.avatar || "A";
     const idx = Math.max(0, pool.indexOf(cur));
     const next = pool[(idx + 1) % pool.length];
     const app = getApp();
@@ -119,11 +173,6 @@ Page({
     this.setData({ userProfile: app.globalData.userProfile });
   },
 
-  logout() {
-    storage.safeRemove("mygym_auth_v1");
-    wx.reLaunch({ url: "/pages/login/index" });
-  }
-  ,
   openLlmSheet() {
     const cfg = llm.getConfig();
     this.setData({
@@ -150,5 +199,11 @@ Page({
       llmCfg: { baseUrl: next.baseUrl, model: next.model, apiKey: next.apiKey ? "******" : "" }
     });
     wx.showToast({ title: "已保存", icon: "success" });
+  },
+
+  logout() {
+    storage.safeRemove("mygym_auth_v1");
+    wx.reLaunch({ url: "/pages/login/index" });
   }
 });
+

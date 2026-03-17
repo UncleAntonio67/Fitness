@@ -35,3 +35,4 @@ Page({
     this.setData({ src, mode: isVideo ? "video" : "web" });
   }
 });
+

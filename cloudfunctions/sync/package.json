@@ -1,0 +1,10 @@
+{
+  "name": "sync",
+  "version": "1.0.0",
+  "description": "MyGym cloud data sync (state, plans, diet, history)",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "^2.6.1"
+  }
+}
+

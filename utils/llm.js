@@ -24,7 +24,7 @@ function getConfig() {
   }
   return {
     baseUrl: normalizeBaseUrl(cfg.baseUrl || DEFAULT_CFG.baseUrl),
-    model: (cfg.model || DEFAULT_CFG.model).trim(),
+    model: String(cfg.model || DEFAULT_CFG.model).trim(),
     apiKey: String(cfg.apiKey || "").trim()
   };
 }
@@ -62,13 +62,17 @@ function requestJson({ url, method, header, data, timeoutMs }) {
 
 async function chatCompletions({ messages, temperature, maxTokens }) {
   const cfg = getConfig();
-  if (!cfg.apiKey) {
-    const err = new Error("Missing API key. Configure LLM in Profile page.");
+
+  // Allow self-hosted endpoints (e.g. local proxies) without API keys.
+  // Keep a friendly error for common hosted providers when key is missing.
+  if (!cfg.apiKey && /(^|\/\/)(api\.)?openai\.com\b|deepseek\.com\b/i.test(cfg.baseUrl)) {
+    const err = new Error("缺少 API Key，请在【我的】页配置。");
     err.code = "NO_API_KEY";
     throw err;
   }
 
   const url = `${cfg.baseUrl}/chat/completions`;
+  const authHeader = cfg.apiKey ? { Authorization: `Bearer ${cfg.apiKey}` } : {};
   const res = await requestJson({
     url,
     data: {
@@ -78,12 +82,12 @@ async function chatCompletions({ messages, temperature, maxTokens }) {
       max_tokens: typeof maxTokens === "number" ? maxTokens : 256
     },
     header: {
-      Authorization: `Bearer ${cfg.apiKey}`
+      ...authHeader
     }
   });
 
   if (!res || typeof res.statusCode !== "number") {
-    throw new Error("Bad response from LLM request.");
+    throw new Error("大模型返回异常。");
   }
   if (res.statusCode < 200 || res.statusCode >= 300) {
     const msg = (res.data && (res.data.error && res.data.error.message)) || JSON.stringify(res.data || {});
@@ -101,7 +105,7 @@ async function chatCompletions({ messages, temperature, maxTokens }) {
     res.data.choices[0].message.content;
 
   if (typeof content !== "string") {
-    throw new Error("LLM response missing content.");
+    throw new Error("大模型响应缺少 content。");
   }
   return content.trim();
 }
@@ -134,26 +138,25 @@ async function pickExerciseFromText({ description, exerciseNames }) {
 
   const content = await chatCompletions({
     messages: [
-      { role: "system", content: "You output only a single token/line with the answer." },
+      { role: "system", content: "You output only a single line with the answer." },
       { role: "user", content: prompt }
     ],
     temperature: 0,
     maxTokens: 32
   });
 
-  const oneLine = content.split("\n")[0].trim();
-  return oneLine;
+  return content.split("\n")[0].trim();
 }
 
 async function estimateDietFromText({ description }) {
   const prompt = [
     "你是营养师助手，需要根据用户描述估算一份餐食的热量与三大营养素。",
-    "请严格输出 JSON（不要加代码块），字段如下：",
+    "严格输出 JSON（不要代码块），字段如下：",
     "{",
-    '  "name": "菜品名称",',
-    '  "calories": 380,',
-    '  "nutrients": { "p": 42, "c": 8, "f": 18 },',
-    '  "description": "一句简短建议"',
+    '  \"name\": \"菜品名称\",',
+    "  \"calories\": 380,",
+    "  \"nutrients\": { \"p\": 42, \"c\": 8, \"f\": 18 },",
+    '  \"description\": \"一句简短建议\"',
     "}",
     "要求：",
     "- calories 为整数",
@@ -169,12 +172,12 @@ async function estimateDietFromText({ description }) {
       { role: "user", content: prompt }
     ],
     temperature: 0.2,
-    maxTokens: 220
+    maxTokens: 240
   });
 
   const obj = extractJsonObject(content);
   if (!obj) {
-    const err = new Error("LLM did not return valid JSON.");
+    const err = new Error("大模型没有返回有效 JSON。");
     err.code = "BAD_JSON";
     throw err;
   }

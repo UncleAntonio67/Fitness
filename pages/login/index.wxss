@@ -23,7 +23,7 @@
 .logo-box {
   width: 168rpx;
   height: 168rpx;
-  border-radius: 90rpx;
+  border-radius: var(--radius-3xl);
   background: rgba(255, 255, 255, 0.18);
   border: 1rpx solid rgba(255, 255, 255, 0.3);
   display: flex;
@@ -62,7 +62,7 @@
 
 .inp {
   height: 108rpx;
-  border-radius: 72rpx;
+  border-radius: var(--radius-2xl);
   padding: 0 34rpx;
   background: rgba(255, 255, 255, 0.14);
   border: 1rpx solid rgba(255, 255, 255, 0.22);
@@ -73,7 +73,7 @@
 
 .btn {
   height: 112rpx;
-  border-radius: 72rpx;
+  border-radius: var(--radius-2xl);
   background: #fff;
   color: rgba(5, 150, 105, 1);
   font-size: 34rpx;
@@ -105,4 +105,3 @@
   letter-spacing: 0.28em;
   text-transform: uppercase;
 }
-

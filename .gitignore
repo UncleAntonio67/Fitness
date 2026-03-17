@@ -9,6 +9,9 @@ node_modules/
 miniprogram_npm/
 **/miniprogram_npm/
 
+# WeChat Cloud Functions
+cloudfunctions/**/node_modules/
+
 # Build / cache outputs (common toolchains)
 dist/
 build/
@@ -43,4 +46,3 @@ lerna-debug.log*
 Thumbs.db
 ehthumbs.db
 Desktop.ini
-

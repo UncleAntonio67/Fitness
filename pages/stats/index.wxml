@@ -1,30 +1,31 @@
-<view class="screen safe" style="{{themeVars}}">
+﻿<view class="screen safe" style="{{themeVars}}">
   <view class="hero" style="{{heroStyle}}">
     <view class="hero-bg">{{userProfile.avatar}}</view>
+    <view class="hero-fade"></view>
     <view class="hero-top">
-      <view class="gear">⚙</view>
+      <view class="gear">CFG</view>
     </view>
     <view class="hero-main">
       <view class="ava" bindtap="cycleAvatar">{{userProfile.avatar}}</view>
       <view class="who">
         <text class="name">{{userProfile.name}}</text>
         <view class="lv">
-          <text class="cup">🏆</text>
-          <text class="lvl">Lv.12 Master Fitness</text>
+          <text class="cup">LV</text>
+          <text class="lvl">MYGYM PROFILE</text>
         </view>
       </view>
     </view>
     <view class="hero-cards card">
       <view class="hc">
-        <text class="hck">胜利</text>
+        <text class="hck">STREAK</text>
         <text class="hcv">15<text class="u">D</text></text>
       </view>
       <view class="hc">
-        <text class="hck">训练</text>
+        <text class="hck">TRAIN</text>
         <text class="hcv">128<text class="u">T</text></text>
       </view>
       <view class="hc">
-        <text class="hck">热量</text>
+        <text class="hck">CAL</text>
         <text class="hcv">32k<text class="u">K</text></text>
       </view>
     </view>
@@ -43,7 +44,9 @@
 
       <view class="card chart">
         <view class="chart-head">
-          <text class="chart-title">{{statsView==='year' ? '年度轨迹' : statsView==='month' ? '月度分布' : '周训练强度'}}</text>
+          <text class="chart-title">
+            {{statsView==='year' ? '年度轨迹' : statsView==='month' ? '月度分布' : '周训练强度'}}
+          </text>
           <view class="dots">
             <view wx:for="{{intensityColors}}" wx:key="*this" class="d {{item}}"></view>
           </view>
@@ -79,7 +82,7 @@
       <view class="set card">
         <view class="set-row">
           <view class="set-left">
-            <view class="set-ic amber">🎨</view>
+            <view class="set-ic amber">T</view>
             <text class="set-t">主题</text>
           </view>
           <view class="themes">
@@ -91,7 +94,7 @@
 
         <view class="set-row">
           <view class="set-left">
-            <view class="set-ic blue">⏰</view>
+            <view class="set-ic blue">R</view>
             <text class="set-t">提醒时间</text>
           </view>
           <picker mode="time" value="{{settings.reminderTime}}" bindchange="onTimePick">
@@ -102,10 +105,28 @@
           </picker>
         </view>
 
+        <view class="set-row">
+          <view class="set-left">
+            <view class="set-ic green">K</view>
+            <text class="set-t">热量目标</text>
+          </view>
+          <input class="nameinp" cursor-spacing="80" type="number" value="{{draftTargetCalories}}" bindinput="onDraftTargetCalories" />
+          <view class="mini" bindtap="saveTargetCalories">保存</view>
+        </view>
+
+        <view class="set-row">
+          <view class="set-left">
+            <view class="set-ic green">W</view>
+            <text class="set-t">每周训练天数</text>
+          </view>
+          <input class="nameinp" cursor-spacing="80" type="number" value="{{draftWeeklyWorkouts}}" bindinput="onDraftWeeklyWorkouts" />
+          <view class="mini" bindtap="saveWeeklyWorkouts">保存</view>
+        </view>
+
         <view class="set-row" bindtap="openLlmSheet">
           <view class="set-left">
-            <view class="set-ic green">🧠</view>
-            <text class="set-t">大模型</text>
+            <view class="set-ic green">AI</view>
+            <text class="set-t">大模型配置</text>
           </view>
           <view class="llm-right">
             <text class="llm-mini">{{llmCfg.baseUrl}}</text>
@@ -115,7 +136,7 @@
 
         <view class="set-row">
           <view class="set-left">
-            <view class="set-ic green">👤</view>
+            <view class="set-ic green">N</view>
             <text class="set-t">昵称</text>
           </view>
           <input class="nameinp" cursor-spacing="80" value="{{draftName}}" bindinput="onDraftName" placeholder="输入昵称" />
@@ -128,7 +149,7 @@
   </view>
 </view>
 
-<v-sheet show="{{showLlm}}" title="大模型配置" subtitle="Public LLM Service" bind:close="closeLlmSheet">
+<v-sheet show="{{showLlm}}" title="大模型配置" subtitle="OpenAI-compatible API" bind:close="closeLlmSheet">
   <view class="field">
     <text class="field-k">Base URL</text>
     <input class="field-inp small" cursor-spacing="80" value="{{draftLlm.baseUrl}}" placeholder="https://api.openai.com/v1" bindinput="onLlmBase" />
@@ -142,7 +163,9 @@
     <input class="field-inp small" cursor-spacing="80" password value="{{draftLlm.apiKey}}" placeholder="sk-..." bindinput="onLlmKey" />
   </view>
   <view class="hint">
-    <text class="hint-t">提示：小程序前端存 Key 仅用于原型验证，上线需走后端/云函数代理。</text>
+    <text class="hint-t">提示：前端 Key 仅用于原型验证，上线建议改为云函数代理。</text>
   </view>
   <button class="btn-dark" bindtap="saveLlm">保存配置</button>
 </v-sheet>
+
+

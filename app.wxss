@@ -3,9 +3,10 @@ page {
   color: #0F172A;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei",
     "Helvetica Neue", Arial, "Noto Sans CJK SC", sans-serif;
-  --radius-3xl: 112rpx; /* ~56px */
-  --radius-2xl: 96rpx;
-  --radius-xl: 72rpx;
+  /* Keep-like: restrained radius instead of "pill everywhere". */
+  --radius-3xl: 14rpx;
+  --radius-2xl: 12rpx;
+  --radius-xl: 10rpx;
   --shadow-soft: 0 20rpx 80rpx rgba(15, 23, 42, 0.12);
   --border-soft: rgba(226, 232, 240, 0.9);
   --text-muted: rgba(100, 116, 139, 0.85);
@@ -18,7 +19,7 @@ page {
 
 .safe {
   /* Leave space for custom tab bar + device safe area. */
-  padding-bottom: calc(260rpx + env(safe-area-inset-bottom));
+  padding-bottom: calc(150rpx + env(safe-area-inset-bottom));
 }
 
 .screen {
@@ -40,8 +41,7 @@ page {
 .kicker {
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
+  letter-spacing: 0.06em;
   color: rgba(100, 116, 139, 0.65);
 }
 
@@ -50,28 +50,39 @@ page {
   border: 1rpx solid var(--border-soft);
   border-radius: var(--radius-3xl);
   box-shadow: 0 10rpx 50rpx rgba(15, 23, 42, 0.06);
+  /* Default inset for huge-radius cards so text doesn't hug the curve.
+     Most page-level cards override padding with their own classes (.row/.item/.box...). */
+  padding: 26rpx 24rpx;
+}
+
+.card-pad {
+  /* Default inner padding for large-radius cards to avoid text hugging the curve. */
+  padding: 26rpx 24rpx;
+}
+
+.muted {
+  color: rgba(100, 116, 139, 0.75);
 }
 
 .pill {
-  border-radius: 999rpx;
-  padding: 8rpx 18rpx;
+  border-radius: var(--radius-xl);
+  padding: 10rpx 16rpx;
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .btn-primary {
   background: var(--primary);
   color: #fff;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-2xl);
   font-weight: 900;
 }
 
 .btn-dark {
   background: #0F172A;
   color: #fff;
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-2xl);
   font-weight: 900;
 }
 
@@ -79,7 +90,7 @@ page {
   background: rgba(255, 255, 255, 0.12);
   border: 1rpx solid rgba(255, 255, 255, 0.22);
   color: #fff;
-  border-radius: 999rpx;
+  border-radius: var(--radius-2xl);
 }
 
 .fade-in {

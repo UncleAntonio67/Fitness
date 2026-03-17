@@ -6,7 +6,11 @@
         <text class="title">饮食记录</text>
         <text class="sub">Calorie & Macro Tracker</text>
       </view>
-      <view class="scan-btn" bindtap="openDietScan">AI</view>
+      <view class="head-actions">
+        <view class="tgt-btn" bindtap="openTargets">目标</view>
+        <view class="tgt-btn" bindtap="openAddMeal">手动</view>
+        <view class="scan-btn" bindtap="openDietScan">AI</view>
+      </view>
     </view>
 
     <view class="summary card">
@@ -17,6 +21,7 @@
           <text class="sum-u">kcal</text>
         </view>
         <text class="sum-tip">目标：{{targetCalories}} kcal</text>
+        <text class="sum-tip">剩余：{{remainingCalories}} kcal</text>
       </view>
       <view class="sum-right">
         <view class="macro">
@@ -41,7 +46,14 @@
       </view>
 
       <view class="list">
-        <view wx:for="{{dietLogs}}" wx:key="id" class="row card">
+        <view
+          wx:for="{{dietLogs}}"
+          wx:key="id"
+          class="row card"
+          data-id="{{item.id}}"
+          bindtap="openEditMeal"
+          bindlongpress="removeDiet"
+        >
           <view class="row-left">
             <view class="ic">{{item.typeShort}}</view>
             <view class="mid">
@@ -59,9 +71,9 @@
   </view>
 
   <!-- Diet Scan -->
-  <view wx:if="{{showDietScan}}" class="scan-wrap fade-in" style="{{themeVars}}">
+  <view wx:if="{{showDietScan}}" class="scan-wrap fade-in" style="{{themeVars}}" catchtouchmove="preventTouchMove">
     <view class="scan-top">
-      <view class="scan-close btn-ghost" bindtap="closeDietScan">×</view>
+      <view class="scan-close btn-ghost" bindtap="closeDietScan">Close</view>
       <text class="scan-tag">AI Diet Vision</text>
       <view class="scan-space"></view>
     </view>
@@ -86,13 +98,14 @@
       <button class="shutter" bindtap="captureDiet" disabled="{{isDietAnalyzing}}">
         <view class="shutter-inner">
           <view wx:if="{{isDietAnalyzing}}" class="spinner orange"></view>
-          <text wx:else class="cam-ic">🍽</text>
+          <text wx:else class="cam-ic">Snap</text>
         </view>
       </button>
-      <text class="scan-status orange">{{isDietAnalyzing ? 'Analyzing Calories...' : 'Tap to analyze'}}</text>
+      <text class="scan-status orange">{{isDietAnalyzing ? 'Analyzing...' : 'Tap to analyze'}}</text>
       <view class="scan-actions">
-        <button class="sim" bindtap="llmDiet" disabled="{{isDietAnalyzing}}">大模型识别</button>
-        <button class="sim" bindtap="simulateDiet" disabled="{{isDietAnalyzing}}">模拟识别</button>
+        <button class="sim" bindtap="visionDietFromAlbum" disabled="{{isDietAnalyzing}}">相册</button>
+        <button class="sim" bindtap="llmDiet" disabled="{{isDietAnalyzing}}">仅文本</button>
+        <button class="sim" bindtap="simulateDiet" disabled="{{isDietAnalyzing}}">模拟</button>
       </view>
     </view>
   </view>
@@ -117,8 +130,56 @@
           <text class="g-v">{{dietScanResult.nutrients.f}}g</text>
         </view>
       </view>
-      <view class="quote">“{{dietScanResult.description}}”</view>
+      <view class="quote">{{dietScanResult.description}}</view>
       <button class="btn-dark" bindtap="addDietFromScan">记录这一餐</button>
     </view>
+  </v-sheet>
+
+  <v-sheet show="{{showTargets}}" title="热量目标" subtitle="Daily Budget" bind:close="closeTargets">
+    <view class="field">
+      <text class="field-k">Target (kcal)</text>
+      <input class="field-inp" type="number" cursor-spacing="80" value="{{draftTargetCalories}}" bindinput="onDraftTargetCalories" placeholder="1800" />
+    </view>
+    <button class="btn-dark" bindtap="saveTargets">保存</button>
+  </v-sheet>
+
+  <v-sheet show="{{showMealEditor}}" title="{{editorMode==='edit' ? '编辑记录' : '添加记录'}}" subtitle="手动记录" bind:close="closeMealEditor">
+    <view class="field">
+      <text class="field-k">名称</text>
+      <input class="field-inp" cursor-spacing="80" value="{{mealDraft.name}}" placeholder="例如：鸡胸沙拉" data-k="name" bindinput="onMealDraftField" />
+    </view>
+    <view class="field">
+      <text class="field-k">热量 (kcal)</text>
+      <input class="field-inp" type="number" cursor-spacing="80" value="{{mealDraft.calories}}" placeholder="380" data-k="calories" bindinput="onMealDraftField" />
+    </view>
+
+    <view class="type-row">
+      <view class="type-btn {{mealDraft.type==='Breakfast'?'on':''}}" data-t="Breakfast" bindtap="setMealType">早餐</view>
+      <view class="type-btn {{mealDraft.type==='Lunch'?'on':''}}" data-t="Lunch" bindtap="setMealType">午餐</view>
+      <view class="type-btn {{mealDraft.type==='Dinner'?'on':''}}" data-t="Dinner" bindtap="setMealType">晚餐</view>
+      <view class="type-btn {{mealDraft.type==='Snack'?'on':''}}" data-t="Snack" bindtap="setMealType">加餐</view>
+    </view>
+
+    <view class="field">
+      <text class="field-k">时间 (HH:MM)</text>
+      <input class="field-inp" cursor-spacing="80" value="{{mealDraft.time}}" placeholder="19:30" data-k="time" bindinput="onMealDraftField" />
+    </view>
+
+    <view class="result-grid">
+      <view class="g">
+        <text class="g-k">蛋白 g</text>
+        <input class="g-inp" type="number" value="{{mealDraft.p}}" placeholder="0" data-k="p" bindinput="onMealDraftField" />
+      </view>
+      <view class="g">
+        <text class="g-k">碳水 g</text>
+        <input class="g-inp" type="number" value="{{mealDraft.c}}" placeholder="0" data-k="c" bindinput="onMealDraftField" />
+      </view>
+      <view class="g">
+        <text class="g-k">脂肪 g</text>
+        <input class="g-inp" type="number" value="{{mealDraft.f}}" placeholder="0" data-k="f" bindinput="onMealDraftField" />
+      </view>
+    </view>
+
+    <button class="btn-dark" bindtap="saveMealDraft">保存</button>
   </v-sheet>
 </view>

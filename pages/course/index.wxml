@@ -1,0 +1,76 @@
+﻿<view class="screen safe" style="{{themeVars}}">
+  <view class="pad">
+    <view wx:if="{{course}}" class="head">
+      <text class="title">{{course.title}}</text>
+      <view class="meta">
+        <text class="tag">{{course.category}}</text>
+        <text class="mini">{{course.duration}}</text>
+        <text class="mini">{{course.level}}</text>
+      </view>
+    </view>
+
+    <view wx:if="{{course}}" class="card panel">
+      <view class="video-head">
+        <text class="panel-title">视频课程</text>
+        <button class="btn-mini" bindtap="bindVideo" loading="{{uploading}}" disabled="{{uploading}}">
+          {{videoUrl ? '更换视频' : '绑定视频'}}
+        </button>
+      </view>
+
+      <view wx:if="{{videoUrl}}" class="video-wrap">
+        <video
+          class="video"
+          src="{{videoUrl}}"
+          controls
+          show-mute-btn
+          enable-play-gesture
+          object-fit="contain"
+        ></video>
+      </view>
+
+      <view wx:else class="video-empty">
+        <text class="video-empty-t">未绑定视频</text>
+        <text class="video-empty-s">点右上角按钮，从相册或拍摄选择一段训练视频</text>
+      </view>
+    </view>
+
+    <view wx:if="{{course}}" class="card panel">
+      <view class="timer">
+        <text class="timer-k">计时</text>
+        <text class="timer-v">{{timerText}}</text>
+        <view class="timer-actions">
+          <button class="btn btn-primary" bindtap="toggleTimer">{{timerRunning ? '暂停' : '开始'}}</button>
+          <button class="btn btn-ghost2" bindtap="resetTimer">重置</button>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{course}}" class="card panel">
+      <text class="panel-title">训练内容</text>
+      <view class="steps">
+        <view wx:for="{{course.steps}}" wx:key="index" class="step">
+          <text class="idx">{{index + 1}}</text>
+          <view class="step-mid">
+            <text class="step-t">{{item.title}}</text>
+            <text wx:if="{{item.desc}}" class="step-d">{{item.desc}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{course && course.tips && course.tips.length}}" class="card panel">
+      <text class="panel-title">注意</text>
+      <view class="tips">
+        <view wx:for="{{course.tips}}" wx:key="index" class="tip">
+          <view class="dot"></view>
+          <text class="tip-t">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{!course}}" class="empty">
+      <text class="empty-t">暂无课程</text>
+      <text class="empty-s">返回课程列表重新选择</text>
+    </view>
+  </view>
+</view>

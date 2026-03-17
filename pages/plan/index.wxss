@@ -1,16 +1,16 @@
 .pad {
-  padding: 44rpx 34rpx 0;
+  padding: 34rpx 28rpx 0;
 }
 
 .head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 16rpx;
+  margin-top: 12rpx;
 }
 
 .title {
-  font-size: 68rpx;
+  font-size: 56rpx;
   font-weight: 900;
   letter-spacing: -0.04em;
   display: block;
@@ -25,28 +25,28 @@
 }
 
 .add-btn {
-  width: 104rpx;
-  height: 104rpx;
-  border-radius: 68rpx;
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: var(--radius-2xl);
   background: var(--primary);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 54rpx;
+  font-size: 46rpx;
   font-weight: 900;
   box-shadow: 0 28rpx 110rpx rgba(16, 185, 129, 0.25);
 }
 
 .list {
-  margin-top: 34rpx;
+  margin-top: 24rpx;
   display: flex;
   flex-direction: column;
-  gap: 18rpx;
+  gap: 14rpx;
 }
 
 .row {
-  padding: 28rpx 26rpx;
+  padding: 22rpx 20rpx;
   display: flex;
   align-items: center;
   gap: 18rpx;
@@ -54,7 +54,7 @@
 
 .bar {
   width: 14rpx;
-  height: 94rpx;
+  height: 66rpx;
   border-radius: 999rpx;
   opacity: 0.55;
 }
@@ -79,7 +79,7 @@
 }
 
 .row-title {
-  font-size: 40rpx;
+  font-size: 34rpx;
   font-weight: 900;
   letter-spacing: -0.02em;
 }
@@ -88,19 +88,18 @@
   font-size: 18rpx;
   font-weight: 900;
   color: rgba(100, 116, 139, 0.7);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .trash {
-  width: 70rpx;
-  height: 70rpx;
-  border-radius: 999rpx;
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: var(--radius-xl);
   display: flex;
   align-items: center;
   justify-content: center;
   color: rgba(203, 213, 225, 1);
-  font-size: 34rpx;
+  font-size: 20rpx;
 }
 
 .trash:active {
@@ -115,14 +114,14 @@
 
 .type-btn {
   flex: 1;
-  height: 92rpx;
-  border-radius: 50rpx;
+  height: 76rpx;
+  border-radius: var(--radius-2xl);
   background: rgba(241, 245, 249, 0.9);
   color: rgba(100, 116, 139, 0.85);
   font-size: 20rpx;
   font-weight: 900;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  
   display: flex;
   align-items: center;
   justify-content: center;
@@ -146,7 +145,7 @@
 .chip {
   background: rgba(241, 245, 249, 0.9);
   border: 1rpx solid rgba(226, 232, 240, 0.95);
-  border-radius: 999rpx;
+  border-radius: var(--radius-2xl);
   padding: 12rpx 18rpx;
   font-size: 22rpx;
   font-weight: 900;
@@ -155,13 +154,13 @@
 
 .ex-search {
   margin: 12rpx 0 16rpx;
-  border-radius: 72rpx;
+  border-radius: var(--radius-2xl);
   background: rgba(241, 245, 249, 0.9);
   border: 1rpx solid rgba(226, 232, 240, 0.95);
   display: flex;
   align-items: center;
   gap: 12rpx;
-  padding: 0 18rpx;
+  padding: 0 24rpx;
   height: 90rpx;
 }
 
@@ -184,17 +183,17 @@
   display: block;
   font-size: 18rpx;
   font-weight: 900;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: rgba(100, 116, 139, 0.7);
   margin: 0 0 12rpx 10rpx;
 }
 
 .field-inp {
-  height: 108rpx;
-  border-radius: 72rpx;
-  padding: 0 30rpx;
-  background: rgba(241, 245, 249, 0.85);
+  height: 96rpx;
+  box-sizing: border-box;
+  border-radius: var(--radius-2xl);
+  padding: 0 32rpx;
+  background: rgba(241, 245, 249, 0.9);
   border: 1rpx solid rgba(226, 232, 240, 0.95);
   font-size: 34rpx;
   font-weight: 900;
@@ -203,8 +202,37 @@
 
 .save {
   margin-top: 26rpx;
-  height: 108rpx;
+  height: 96rpx;
   font-size: 34rpx;
   font-weight: 900;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
+}
+
+.head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.ai-btn {
+  height: 76rpx;
+  padding: 0 22rpx;
+  border-radius: var(--radius-2xl);
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.hint {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 22rpx;
+  font-weight: 700;
+  color: rgba(100, 116, 139, 0.8);
+  line-height: 1.45;
 }
